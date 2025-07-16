@@ -18,7 +18,8 @@ from src.utils.validation import KeywordValidator, DataQualityChecker
 from src.utils.batch_processor import BatchProcessor, estimate_processing_time
 
 def process_agricultural_photos(input_dir: str = "data/raw", output_dir: str = "outputs",
-                              validate_quality: bool = True, batch_size: int = 500):
+                              validate_quality: bool = True, batch_size: int = 500,
+                              model_path: str = None):
     """Enhanced function to process agricultural photos with quality validation"""
 
     print("🚜 Smart Farm Photo Keyword Tagging AI - Enhanced Version")
@@ -27,7 +28,7 @@ def process_agricultural_photos(input_dir: str = "data/raw", output_dir: str = "
     # Initialize components
     print("Initializing components...")
     image_processor = ImageProcessor(input_dir)
-    keyword_generator = AgricultureKeywordGenerator()
+    keyword_generator = AgricultureKeywordGenerator(model_path)
     validator = KeywordValidator() if validate_quality else None
 
     # Get image files and estimate processing time
@@ -156,6 +157,7 @@ if __name__ == "__main__":
     parser.add_argument('--output', '-o', default='outputs', help='Output directory for results')
     parser.add_argument('--no-validation', action='store_true', help='Skip quality validation')
     parser.add_argument('--batch-size', type=int, default=500, help='Batch size for processing')
+    parser.add_argument('--model-path', type=str, default=None, help='Path to fine-tuned model (optional)')
 
     args = parser.parse_args()
 
@@ -164,7 +166,8 @@ if __name__ == "__main__":
             args.input,
             args.output,
             validate_quality=not args.no_validation,
-            batch_size=args.batch_size
+            batch_size=args.batch_size,
+            model_path=args.model_path
         )
 
         if output_file:

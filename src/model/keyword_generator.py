@@ -9,11 +9,25 @@ import re
 from typing import List, Dict, Optional
 
 class AgricultureKeywordGenerator:
-    def __init__(self):
-        """Initialize the BLIP-2 model for image captioning and keyword generation"""
-        print("Loading BLIP model for keyword generation...")
-        self.processor = BlipProcessor.from_pretrained("Salesforce/blip-image-captioning-base")
-        self.model = BlipForConditionalGeneration.from_pretrained("Salesforce/blip-image-captioning-base")
+    def __init__(self, model_path: Optional[str] = None):
+        """
+        Initialize the BLIP-2 model for image captioning and keyword generation
+
+        Args:
+            model_path: Path to fine-tuned model. If None, uses pre-trained model.
+        """
+        if model_path and os.path.exists(model_path):
+            print(f"Loading fine-tuned agricultural model from: {model_path}")
+            self.processor = BlipProcessor.from_pretrained(model_path)
+            self.model = BlipForConditionalGeneration.from_pretrained(model_path)
+            self.is_fine_tuned = True
+        else:
+            print("Loading pre-trained BLIP model for keyword generation...")
+            self.processor = BlipProcessor.from_pretrained("Salesforce/blip-image-captioning-base")
+            self.model = BlipForConditionalGeneration.from_pretrained("Salesforce/blip-image-captioning-base")
+            self.is_fine_tuned = False
+            if model_path:
+                print(f"Warning: Fine-tuned model not found at {model_path}, using pre-trained model")
         
         # Enhanced agriculture-specific keywords with distinctions
         self.agriculture_keywords = {
