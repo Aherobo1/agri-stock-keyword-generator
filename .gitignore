@@ -33,6 +33,12 @@ var/
 # VS Code
 .vscode/
 
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
 # Data and outputs
 data/
 outputs/
