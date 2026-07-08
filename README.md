@@ -33,7 +33,7 @@ This production-ready AI system automates the generation of high-quality, agricu
 ```bash
 # 1. Clone and setup
 git clone <repository-url>
-cd ds_task_smart_farm_project
+cd agri-stock-keyword-generator
 
 # 2. Install dependencies
 python3 -m pip install -r requirements.txt
@@ -90,7 +90,7 @@ python3 team_demonstration.py
 ## 📁 Project Structure
 
 ```
-ds_task_smart_farm_project/
+agri-stock-keyword-generator/
 ├── 🌐 web_interface.py          # Start web UI (main entry point)
 ├── 🎪 team_demonstration.py     # Professional demo script
 ├── 📋 requirements.txt          # Python dependencies
@@ -258,4 +258,4 @@ python3 src/main.py --input /path/to/500/images --output results --batch-size 50
 
 ---
 
-**🚜 Start processing your agricultural photos today with professional AI-powered keyword generation!**
+**🚜 Start processing your agricultural photos today with professional AI-powered keyword generation!**# agri-stock-keyword-generator
